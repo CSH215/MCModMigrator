@@ -2,6 +2,19 @@
 
 本文件记录每个版本的变化。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号用语义化版本。
 
+## [1.0.1] - 2026-12-21
+
+首个公开发布版本（v1.0.0 未单独发布）。
+
+### Added
+- 新增 MIT 开源协议（`LICENSE`），README 增加许可说明。
+- 新增 `docs/发行版打包方式与上传说明.md`：三种打包方式（single / folder / framework）的介绍、适用人群与上传 GitHub Releases 的步骤。
+
+### Changed
+- 设置页「User-Agent 联系方式」补充用途说明；程序发送的 User-Agent 自动带上真实版本号（`MCModMigrator/<版本> (联系方式)`），默认联系方式改为仓库地址。
+- 版本号升至 `1.0.1`，`publish.ps1` 默认版本号同步为 `1.0.1`。
+- `docs/打包方案.md` 改为聚焦打包技术细节，发版与上传步骤统一放到新文档；移除 README 中的版本相关内容。
+
 ## [1.0.0] - 2026-12-21
 
 第一个正式版本。

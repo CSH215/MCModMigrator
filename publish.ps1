@@ -4,7 +4,7 @@
   Usage:
     powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1
     powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1 -Mode folder
-    powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1 -Mode framework -Version 1.0.0
+    powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1 -Mode framework -Version 1.0.1
 
   Modes:
     single     Self-contained SINGLE-FILE exe (default). One ~62 MB exe, no runtime needed.
@@ -22,7 +22,7 @@ param(
     [ValidateSet('single', 'folder', 'framework')]
     [string]$Mode = 'single',
 
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.0.1',
 
     [switch]$NoZip
 )

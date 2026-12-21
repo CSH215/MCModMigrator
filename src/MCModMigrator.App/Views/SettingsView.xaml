@@ -136,8 +136,10 @@
                         <TextBlock Grid.Row="1" Text="User-Agent 联系方式" Style="{StaticResource FieldLabel}" Margin="0,10,0,0" />
                         <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,10,0,0">
                             <TextBox Text="{Binding UserAgentContact, UpdateSourceTrigger=LostFocus}"
-                                     ToolTip="Modrinth 要求 User-Agent 带联系方式，填邮箱或 GitHub 用户名" />
-                            <TextBlock Text="{Binding UserAgentPreview}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                                     ToolTip="填邮箱或 GitHub 用户名即可；留空会用默认值。只保存在本机 settings.json，不上传。" />
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="做啥用的：每次请求 Modrinth 都会在 HTTP 头里带一个 User-Agent（程序是谁 + 怎么联系到用的人）。Modrinth 要求必须写联系方式、不能只报 HTTP 库名，否则可能被限流或封 IP。填你自己的邮箱或 GitHub 用户名就行，只存在本机。" />
+                            <TextBlock Text="{Binding UserAgentPreview}" Style="{StaticResource Hint}" Margin="0,2,0,0" />
                         </StackPanel>
 
                         <TextBlock Grid.Row="2" Text="匹配策略" Style="{StaticResource FieldLabel}" Margin="0,12,0,0" />

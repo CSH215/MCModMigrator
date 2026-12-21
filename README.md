@@ -8,7 +8,7 @@ C# / .NET 10 / WPF 的 Windows 桌面小工具。读取 PCL2（或任意启动�
 **核心红线：不动你的任何一个游戏文件** —— 只往目标版本的 `mods\` 里新增；冲突只改名 `.bak`，绝不删除；
 写盘前先给你看清单。
 
-**平台**：Windows x64 ｜ **运行时**：.NET 10（发布包自包含，目标机无需安装）｜ **下载源**：Modrinth ｜ **加载器**：Fabric / NeoForge / Forge / Quilt
+**平台**：Windows x64 ｜ **运行时**：.NET 10（发布包自包含，目标机无需安装）｜ **下载源**：Modrinth ｜ **加载器**：Fabric / NeoForge / Forge / Quilt ｜ **开源协议**：[MIT](LICENSE)
 
 ---
 
@@ -125,14 +125,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1 -Mode folder    
 powershell -NoProfile -ExecutionPolicy Bypass -File publish.ps1 -Mode framework   # 框架依赖（非单文件，0.7 MB）
 ```
 
-产物在 `publish\`、`publish-folder\`、`publish-framework\`，同时自动压成 `dist\MCModMigrator-1.0.0-<mode>-win-x64.zip`（含 `使用说明.txt`）。
+产物在 `publish\`、`publish-folder\`、`publish-framework\`，同时自动压成 `dist\MCModMigrator-<版本>-<mode>-win-x64.zip`（含 `使用说明.txt`）。
 
 **绝对不要加 `-p:PublishTrimmed=true`** —— WPF 的 XAML 靠反射找类型，裁剪后启动即崩。
-`-Mode folder` 与 `-Mode single` 都快、都不用装运行时；`single` 是一个 62 MB 的 exe，
-`folder` 是 132 MB 的文件夹但启动更快、更不容易被杀软启发式误报。
 
-发 1.0 版本的完整步骤见 [docs/打包方案.md](docs/打包方案.md) 的「1.0 发行版怎么打」，
-Release 正文草稿见 [docs/RELEASE_NOTES_v1.0.0.md](docs/RELEASE_NOTES_v1.0.0.md)，版本变更见 [CHANGELOG.md](CHANGELOG.md)。
+三种打包方式分别是什么、适合发给谁、怎么上传到 GitHub Releases：
+见 [docs/发行版打包方式与上传说明.md](docs/发行版打包方式与上传说明.md)；技术细节与 `dotnet publish` 参数见 [docs/打包方案.md](docs/打包方案.md)。
 
 ---
 
@@ -192,7 +190,7 @@ src/MCModMigrator.App/           # WPF 界面（MVVM Toolkit）
 
 src/MCModMigrator.Cli/           # 命令行模式
 tests/MCModMigrator.Core.Tests/  # xUnit（72 项）
-docs/                            # 使用说明.txt / 打包方案.md / RELEASE_NOTES / images
+docs/                            # 使用说明.txt / 打包方案.md / 发行版打包方式与上传说明.md / RELEASE_NOTES / images
 tools/make-icon.ps1              # 生成 app.ico
 publish.ps1                      # 打包脚本（single / folder / framework）
 ```
@@ -230,11 +228,11 @@ publish.ps1                      # 打包脚本（single / folder / framework）
 ## 数据与隐私
 
 - 只访问 `https://api.modrinth.com` 与 `cdn.modrinth.com`；
-- 请求带 `User-Agent: MCModMigrator/1.0.0 (联系方式)`，联系方式可在设置页填写；
+- 请求带 `User-Agent: MCModMigrator/<版本> (联系方式)`，联系方式可在设置页填写；
 - 不收集、不上传任何本地数据；所有设置 / 日志 / 暂存在 `%LOCALAPPDATA%\MCModMigrator\`。
 
-## 免责与许可
+## 开源协议与免责
+
+本项目以 [MIT License](LICENSE) 开源，Copyright (c) 2026 Howie (CSH215)。
 
 个人项目，与 Mojang / Microsoft / Modrinth / PCL 均无关联。使用本工具迁移 MOD 请遵守对应 MOD 的许可与 Modrinth 的使用条款。
-
-仓库暂未附加开源许可证文件；如需开源请自行添加（如 MIT）。

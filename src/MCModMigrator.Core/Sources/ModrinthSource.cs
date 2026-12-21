@@ -10,7 +10,7 @@ namespace MCModMigrator.Core.Sources;
 /// <summary>
 /// Modrinth API v2 适配器（唯一实现）。
 /// 要点：
-/// ① 必带 User-Agent，格式 <c>&lt;用户名&gt;/MCModMigrator/1.0.0 (联系邮箱)</c>，只报 HTTP 库名的会被官方重点封。
+/// ① 必带 User-Agent，格式 <c>MCModMigrator/&lt;版本&gt; (联系邮箱)</c>，只报 HTTP 库名的会被官方重点封。
 /// ② 限速 300 请求/分钟按 IP 计：读响应头 <c>X-Ratelimit-Remaining</c> / <c>X-Ratelimit-Reset</c>，
 ///    剩余 &lt;20 就按 Reset 睡一下，不做本地令牌桶猜数字。
 /// ③ 收到 429 读 <c>Retry-After</c> 退避；5xx 与网络异常各重试 3 次。
@@ -19,7 +19,7 @@ namespace MCModMigrator.Core.Sources;
 public sealed class ModrinthSource : IModSource, IDisposable
 {
     public const string BaseUrl = "https://api.modrinth.com/v2";
-    public const string DefaultUserAgent = "MCModMigrator/1.0.0 (https://github.com/mcmodmigrator)";
+    public const string DefaultUserAgent = "MCModMigrator/1.0.1 (https://github.com/CSH215/MCModMigrator)";
 
     private const int ChunkSize = 100;
     private const int MaxAttempts = 3;
@@ -369,7 +369,7 @@ public sealed class ModrinthSource : IModSource, IDisposable
         var value = userAgent.Trim();
         return value.Contains("MCModMigrator", StringComparison.OrdinalIgnoreCase)
             ? value
-            : $"MCModMigrator/1.0.0 ({value})";
+            : $"MCModMigrator/1.0.1 ({value})";
     }
 
     private HttpRequestMessage CreateRequest(HttpMethod method, string pathAndQuery)

@@ -41,10 +41,17 @@ public sealed class AppSettings
     /// <summary>用户手动指定的 MC 版本号（版本目录名 → MC 版本），json 里读不到时用。</summary>
     public Dictionary<string, string> ManualMinecraftVersions { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    public string BuildUserAgent()
+    public const string DefaultUserAgentContact = "https://github.com/CSH215/MCModMigrator";
+
+    /// <summary>
+    /// 拼出 Modrinth 要求的 User-Agent：<c>MCModMigrator/&lt;版本&gt; (联系方式)</c>。
+    /// 官方明确要求不能只报 HTTP 库名（如 okhttp），否则会被重点限流/封禁。
+    /// </summary>
+    public string BuildUserAgent(string? clientVersion = null)
     {
-        var contact = string.IsNullOrWhiteSpace(UserAgentContact) ? "https://github.com/mcmodmigrator" : UserAgentContact!.Trim();
-        return $"MCModMigrator/1.0.0 ({contact})";
+        var contact = string.IsNullOrWhiteSpace(UserAgentContact) ? DefaultUserAgentContact : UserAgentContact!.Trim();
+        var version = string.IsNullOrWhiteSpace(clientVersion) ? "1.0.1" : clientVersion!.Trim();
+        return $"MCModMigrator/{version} ({contact})";
     }
 }
 

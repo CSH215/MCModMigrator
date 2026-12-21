@@ -217,7 +217,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string? _userAgentContact;
 
-    public string UserAgentPreview => $"实际发送：{_settings.BuildUserAgent()}";
+    public string UserAgentPreview => $"实际发送：{_settings.BuildUserAgent(AppInfo.VersionText)}";
 
     // ── 设置页：主题 ────────────────────────────────────────────
     public IReadOnlyList<ThemeOption> ThemeOptions => ThemeOption.All;
@@ -595,7 +595,7 @@ public partial class MainViewModel : ObservableObject
 
         try
         {
-            source = new ModrinthSource(_settings.BuildUserAgent(), logger: _loggerFactory.CreateLogger<ModrinthSource>());
+            source = new ModrinthSource(_settings.BuildUserAgent(AppInfo.VersionText), logger: _loggerFactory.CreateLogger<ModrinthSource>());
             var planner = new MigrationPlanner(source, _loggerFactory.CreateLogger<MigrationPlanner>())
             {
                 ReleaseOnly = ReleaseOnly,

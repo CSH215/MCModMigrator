@@ -9,7 +9,9 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyTitle>MCModMigrator</AssemblyTitle>
     <Product>MCModMigrator</Product>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
+    <Copyright>Copyright (c) 2026 Howie (CSH215)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- 应用图标（tools/make-icon.ps1 生成）：exe 图标 + 窗口标题栏图标都取它 -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 

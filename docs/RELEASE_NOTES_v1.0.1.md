@@ -1,18 +1,28 @@
-# MCModMigrator v1.0.0
+# MCModMigrator v1.0.1
 
-第一个正式版本。换 MC 正式版以后，把旧版本 `mods` 里的 MOD 按新版本重新从 Modrinth 下载好，一个个手动重下的活儿交给它。
+换 MC 正式版以后，把旧版本 `mods\` 里的 MOD 按新版本重新从 Modrinth 下载好 —— 一个个手动重下的活儿交给它。
+
+> v1.0.1 是首个公开发布版本（v1.0.0 未单独发布，本页说明已包含全部功能）。
+
+## 本次更新（相对 1.0.0）
+
+- 新增 **MIT 开源协议**（`LICENSE`），README 增加许可说明。
+- 设置页的 **User-Agent 联系方式** 输入框加了一行用途说明：Modrinth 要求每个请求带联系方式、不能只报 HTTP 库名，否则可能被限流；现在程序发送的 User-Agent 会自动带上真实版本号（`MCModMigrator/1.0.1 (你的联系方式)`）。
+- 新增文档 [docs/发行版打包方式与上传说明.md](https://github.com/CSH215/MCModMigrator/blob/main/docs/发行版打包方式与上传说明.md)：三种打包方式（单文件 / 自包含文件夹 / 框架依赖）各自是什么、适合发给谁、怎么上传到 Releases。
+- 版本号 `1.0.1`（设置页「软件信息 → 版本」显示 `v1.0.1`）。
 
 ## 下载哪个包
 
 | 文件 | 解压后大小 | 说明 | 要装 .NET 10 吗 |
 | --- | --- | --- | --- |
-| `MCModMigrator-1.0.0-single-win-x64.zip` | 一个 exe，62 MB | **推荐**。自包含单文件，解压出来双击 `MCModMigrator.exe` | 不用 |
-| `MCModMigrator-1.0.0-folder-win-x64.zip` | 文件夹 132 MB | 自包含文件夹（非单文件），启动比单文件快、不易被杀软启发式误报；**整个文件夹要放一起** | 不用 |
-| `MCModMigrator-1.0.0-framework-win-x64.zip` | 文件夹 0.7 MB | 框架依赖版，体积最小；需要先装 [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | **要** |
+| `MCModMigrator-1.0.1-single-win-x64.zip` | 一个 exe，62 MB | **推荐**。自包含单文件，解压出来双击 `MCModMigrator.exe` | 不用 |
+| `MCModMigrator-1.0.1-folder-win-x64.zip` | 文件夹 132 MB | 自包含文件夹（非单文件），启动更快、不易被杀软启发式误报；**整个文件夹要放一起** | 不用 |
+| `MCModMigrator-1.0.1-framework-win-x64.zip` | 文件夹 0.8 MB | 框架依赖版，体积最小；需要先装 [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | **要** |
 
 > 未签名的 exe 第一次运行会被 Windows SmartScreen 拦，点「更多信息」→「仍要运行」即可。
+> 三个包都附带 `使用说明.txt`。
 
-## 这版做了什么
+## 功能
 
 ### 核心能力
 - **按 SHA-1 识别 MOD**：算 jar 的 SHA-1 去 Modrinth 反查，不看文件名 —— 中文名、方括号、emoji、被整合包作者改过名的 jar 都能认。
@@ -55,8 +65,11 @@
    - 点「开始迁移…」→ 看清单 → 「确认写入」→ 等报告。
 4. 迁移前建议先关掉游戏和 PCL，避免 jar 被占用。
 
-详细使用说明见包里的 `使用说明.txt`；打包方式见仓库 `docs/打包方案.md`。
+详细使用说明见包里的 `使用说明.txt`；打包方式见仓库 `docs/发行版打包方式与上传说明.md`。
 
 ## 日志位置
 `%LOCALAPPDATA%\MCModMigrator\logs\mcmodmigrator-yyyyMMdd.log`
 （设置页 / 首页都有「打开日志文件夹」按钮）
+
+## 开源协议
+[MIT License](https://github.com/CSH215/MCModMigrator/blob/main/LICENSE)
