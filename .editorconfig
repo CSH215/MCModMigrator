@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,xaml,xml,slnx,run.xml}]
+indent_size = 2
+
+[*.{json,jsonc}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{cs,xaml}]
+# WPF0001 是「Application.ThemeMode 属于实验性 API」的提示（.NET 9 时代引入）。
+# 本项目目标 net10.0-windows，实测：清空 NoWarn、在 C# 里直接使用 ThemeMode 全量重建，
+# 编译器 0 警告 —— 说明这个诊断只存在于 IDE 侧（Rider 自带的 WPF API 元数据）。
+# 这里统一关掉，免得每次打开 App.xaml 都看到一条提示。
+dotnet_diagnostic.WPF0001.severity = none

@@ -1,0 +1,90 @@
+<Window x:Class="MCModMigrator.App.Views.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="迁移报告"
+        Height="700" Width="1080"
+        MinHeight="480" MinWidth="820"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+    <Grid Margin="12" RowDefinitions="Auto,Auto,*,Auto">
+
+        <Border Grid.Row="0" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{Binding Headline}" FontSize="16" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding CountsDisplay}" Margin="0,6,0,0" FontSize="12"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                    <Run Text="目标 mods：" FontWeight="SemiBold" />
+                    <Run Text="{Binding TargetModsPath, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{Binding PlanSummary}" Style="{StaticResource Hint}" Margin="0,6,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Padding="12,8" Margin="0,0,0,8" CornerRadius="6"
+                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                Visibility="{Binding FatalError, Converter={StaticResource EmptyStringToCollapsedConverter}}">
+            <TextBlock Text="{Binding FatalError}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="8">
+            <!-- 用 DataGrid 而不是 ListView：行悬浮/选中的高亮能统一成半透明覆盖色 -->
+            <DataGrid ItemsSource="{Binding Entries}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowHeight="30"
+                      BorderThickness="0"
+                      Background="Transparent"
+                      EnableRowVirtualization="True"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      CellStyle="{StaticResource ModDataGridCell}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow" BasedOn="{StaticResource ModDataGridRow}">
+                        <Setter Property="ToolTip" Value="{Binding Message}" />
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="状态" Width="80" SortMemberPath="Status">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StatusDisplay}"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                           Opacity="{Binding Status, Converter={StaticResource StatusOpacityConverter}}"
+                                           FontWeight="SemiBold" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="项目" Binding="{Binding ProjectTitle}" Width="1*" MinWidth="100" />
+                    <DataGridTextColumn Header="源文件" Binding="{Binding SourceFileName}" Width="1.3*" MinWidth="140" />
+                    <DataGridTextColumn Header="目标文件" Binding="{Binding TargetFileName}" Width="1.3*" MinWidth="140" />
+                    <DataGridTextColumn Header="说明" Binding="{Binding StatusHint}" Width="1.6*" MinWidth="160" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="导出文本报告" Padding="14,6" Command="{Binding ExportTextCommand}" />
+            <Button Content="导出 CSV" Padding="14,6" Margin="8,0,0,0" Command="{Binding ExportCsvCommand}" />
+            <Button Content="导出 JSON" Padding="14,6" Margin="8,0,0,0" Command="{Binding ExportJsonCommand}" />
+            <Button Content="打开目标 mods 目录" Padding="14,6" Margin="8,0,0,0" Command="{Binding OpenTargetFolderCommand}" />
+            <Button Content="打开日志文件夹" Padding="14,6" Margin="8,0,0,0" Command="{Binding OpenLogsFolderCommand}" />
+            <Button Content="关闭" Padding="18,6" Margin="8,0,0,0" HorizontalAlignment="Right" Click="OnCloseClick" />
+        </StackPanel>
+    </Grid>
+</Window>

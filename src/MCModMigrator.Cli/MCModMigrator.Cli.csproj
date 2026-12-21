@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>MCModMigrator.Cli</RootNamespace>
+    <AssemblyName>MCModMigrator.Cli</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MCModMigrator.Core\MCModMigrator.Core.csproj" />
+  </ItemGroup>
+
+</Project>

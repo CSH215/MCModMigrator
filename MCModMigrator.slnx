@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/MCModMigrator.App/MCModMigrator.App.csproj" />
+  <Project Path="src/MCModMigrator.Cli/MCModMigrator.Cli.csproj" />
+  <Project Path="src/MCModMigrator.Core/MCModMigrator.Core.csproj" />
+  <Project Path="tests/MCModMigrator.Core.Tests/MCModMigrator.Core.Tests.csproj" />
+</Solution>

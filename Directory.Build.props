@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!--
+      关于 WPF0001（ThemeMode「实验性 API」）：
+      实测在 net10.0-windows 下，清空 NoWarn、在 C# 里直接使用 ThemeMode 全量重建，编译器 0 警告，
+      说明它不是编译诊断，而是 Rider 自带 WPF 元数据给出的 IDE 提示。
+      抑制规则统一放在仓库根的 .editorconfig 里（dotnet_diagnostic.WPF0001.severity = none）。
+    -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>

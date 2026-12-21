@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 保留 -windows：路径语义、%LOCALAPPDATA% 都按 Windows 处理；且 App 直接引用它 -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>MCModMigrator.Core</RootNamespace>
+    <AssemblyName>MCModMigrator.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

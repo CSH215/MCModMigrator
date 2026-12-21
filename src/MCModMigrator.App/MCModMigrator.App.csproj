@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MCModMigrator.App</RootNamespace>
+    <AssemblyName>MCModMigrator</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>MCModMigrator</AssemblyTitle>
+    <Product>MCModMigrator</Product>
+    <Version>1.0.0</Version>
+    <!-- 应用图标（tools/make-icon.ps1 生成）：exe 图标 + 窗口标题栏图标都取它 -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+
+    <!--
+      发布形态：自包含单文件，不 Trim。
+      ① WPF 不支持裁剪（XAML 靠反射找类型），加了 PublishTrimmed 启动即崩；
+      ② WPF 有几个原生 DLL，不加 IncludeNativeLibrariesForSelfExtract 会散落在 exe 旁边，
+         发出去就不是「一个文件」了。
+    -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MCModMigrator.Core\MCModMigrator.Core.csproj" />
+  </ItemGroup>
+
+</Project>

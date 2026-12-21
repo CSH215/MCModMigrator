@@ -1,0 +1,177 @@
+<UserControl x:Class="MCModMigrator.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,12,12,0">
+        <StackPanel>
+
+            <!-- 软件信息 -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="软件信息" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Text="版本" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding VersionDisplay}" Style="{StaticResource FieldValue}" Margin="0,3" />
+
+                        <TextBlock Grid.Row="1" Text="完整版本号" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding InformationalVersionDisplay}" Style="{StaticResource FieldValue}" Margin="0,3" />
+
+                        <TextBlock Grid.Row="2" Text="运行时" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RuntimeDisplay}" Style="{StaticResource FieldValue}" Margin="0,3" />
+
+                        <TextBlock Grid.Row="3" Text="操作系统" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding OsDisplay}" Style="{StaticResource FieldValue}" Margin="0,3" />
+
+                        <TextBlock Grid.Row="4" Text="架构 / 部署形态" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DeploymentDisplay}" Style="{StaticResource FieldValue}" Margin="0,3" />
+
+                        <TextBlock Grid.Row="5" Text="进程路径" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding ProcessPathDisplay}" Style="{StaticResource FieldValue}" Margin="0,3"
+                                   ToolTip="{Binding ProcessPathDisplay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 外观 -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="外观" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto">
+                        <TextBlock Grid.Row="0" Text="主题" Style="{StaticResource FieldLabel}" />
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  Width="220" HorizontalAlignment="Left"
+                                  ItemsSource="{Binding ThemeOptions}"
+                                  SelectedItem="{Binding ThemeOption}"
+                                  DisplayMemberPath="Title" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,6,0,0" Style="{StaticResource Hint}"
+                                   Text="界面只用黑白灰，跟随主题自动反转。左侧菜单可以用顶部的 ☰ 折叠。" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 目录（可自定义） -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="目录" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="日志、下载暂存、导出这三个可以改到别处；程序目录和设置文件跟着程序走，不可改。程序只写这些位置，不会往 .minecraft 里写除目标 mods 目录以外的任何文件。"
+                               Style="{StaticResource Hint}" Margin="0,0,0,10" />
+
+                    <Grid ColumnDefinitions="120,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                        <!-- 程序目录（只读） -->
+                        <TextBlock Grid.Row="0" Text="程序目录" Style="{StaticResource FieldLabel}" Margin="0,4" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AppDirectory}" Style="{StaticResource FieldValue}" Margin="0,4"
+                                   ToolTip="{Binding AppDirectory}" />
+                        <Button Grid.Row="0" Grid.Column="3" Content="打开" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding OpenPathCommand}" CommandParameter="{Binding AppDirectory}" />
+
+                        <!-- 日志目录 -->
+                        <TextBlock Grid.Row="1" Text="日志目录" Style="{StaticResource FieldLabel}" Margin="0,4" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,4"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding LogsDirectoryInput, UpdateSourceTrigger=LostFocus}"
+                                 ToolTip="留空或点「恢复默认」即用 %LOCALAPPDATA%\MCModMigrator\logs" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="浏览…" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding BrowseDirectoryCommand}" CommandParameter="logs" />
+                        <Button Grid.Row="1" Grid.Column="3" Content="打开" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding OpenPathCommand}" CommandParameter="{Binding LogDirectory}" />
+
+                        <!-- 下载暂存 -->
+                        <TextBlock Grid.Row="2" Text="下载暂存" Style="{StaticResource FieldLabel}" Margin="0,4" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,4"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding StagingDirectoryInput, UpdateSourceTrigger=LostFocus}"
+                                 ToolTip="下载先落到这里，校验 sha1 通过才移入目标 mods" />
+                        <Button Grid.Row="2" Grid.Column="2" Content="浏览…" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding BrowseDirectoryCommand}" CommandParameter="staging" />
+                        <Button Grid.Row="2" Grid.Column="3" Content="打开" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding OpenPathCommand}" CommandParameter="{Binding StagingDirectory}" />
+
+                        <!-- 导出目录 -->
+                        <TextBlock Grid.Row="3" Text="导出目录" Style="{StaticResource FieldLabel}" Margin="0,4" />
+                        <TextBox Grid.Row="3" Grid.Column="1" Margin="0,4"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding ExportDirectoryInput, UpdateSourceTrigger=LostFocus}"
+                                 ToolTip="导出的名单、计划和报告默认放这里" />
+                        <Button Grid.Row="3" Grid.Column="2" Content="浏览…" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding BrowseDirectoryCommand}" CommandParameter="exports" />
+                        <Button Grid.Row="3" Grid.Column="3" Content="打开" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding OpenPathCommand}" CommandParameter="{Binding ExportDirectory}" />
+
+                        <!-- 设置文件（只读） -->
+                        <TextBlock Grid.Row="4" Text="设置文件" Style="{StaticResource FieldLabel}" Margin="0,4" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SettingsFilePath}" Style="{StaticResource FieldValue}" Margin="0,4"
+                                   ToolTip="{Binding SettingsFilePath}" />
+                        <Button Grid.Row="4" Grid.Column="3" Content="打开" Padding="10,2" Margin="6,0,0,0"
+                                Command="{Binding OpenPathCommand}" CommandParameter="{Binding SettingsFilePath}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Margin="0,8,0,0" Style="{StaticResource Hint}"
+                                   Text="改完失焦即生效；日志目录的新位置从下次启动开始用（本次仍写原来的日志文件）。" />
+                        <Button Grid.Row="5" Grid.Column="3" Content="恢复默认" Padding="10,2" Margin="6,8,0,0"
+                                Command="{Binding ResetDirectoriesCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 下载与匹配参数 -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="下载与匹配" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Text="并发下载数" Style="{StaticResource FieldLabel}" />
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                            <ComboBox Width="120"
+                                      ItemsSource="{Binding ConcurrencyOptions}"
+                                      SelectedItem="{Binding MaxConcurrency}" />
+                            <TextBlock Text="个文件同时下载（CDN 下载不受 API 限速约束）"
+                                       Style="{StaticResource FieldLabel}" Margin="10,0,0,0" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="1" Text="User-Agent 联系方式" Style="{StaticResource FieldLabel}" Margin="0,10,0,0" />
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,10,0,0">
+                            <TextBox Text="{Binding UserAgentContact, UpdateSourceTrigger=LostFocus}"
+                                     ToolTip="Modrinth 要求 User-Agent 带联系方式，填邮箱或 GitHub 用户名" />
+                            <TextBlock Text="{Binding UserAgentPreview}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" Text="匹配策略" Style="{StaticResource FieldLabel}" Margin="0,12,0,0" />
+                        <CheckBox Grid.Row="2" Grid.Column="1" Margin="0,12,0,0" VerticalAlignment="Center"
+                                  Content="只匹配正式版（默认关：新版本刚出时很多 MOD 只有 beta）"
+                                  IsChecked="{Binding ReleaseOnly}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 关于 -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="关于" Style="{StaticResource SectionTitle}" />
+                    <TextBlock TextWrapping="Wrap" LineHeight="20">
+                        MCModMigrator 只做一件事：把旧版本 mods 目录里的 MOD，按目标版本重新从 Modrinth 下载，
+                        放进目标版本的 mods 目录。它不修改 PCL、不改版本 json、不动存档和 config；
+                        同名或同项目冲突时只把旧文件改名为 .bak 备份，绝不删除。
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,8,0,0"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                        下载源只有 Modrinth（无 CurseForge API Key）。只在 CurseForge 上架的 MOD 会落到「未知来源」，
+                        需要手动搜索下载。旧文件名开头的「[中文名]」前缀会自动带到新文件名上。
+                    </TextBlock>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Content="重新显示首次运行提示" Padding="12,4"
+                                Command="{Binding ResetRedLineNoticeCommand}" />
+                        <Button Content="打开日志文件夹" Padding="12,4" Margin="8,0,0,0"
+                                Command="{Binding OpenLogsFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+publish-folder/
+publish-framework/
+dist/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
